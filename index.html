@@ -1,0 +1,498 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px '.SF NS'; color: #0e0e0e}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px '.SF NS'; color: #0e0e0e; min-height: 17.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px '.AppleSystemUIFontMonospaced'; color: #0e0e0e}
+    span.s1 {font: 14.0px '.SF NS'}
+    span.s2 {font: 14.0px '.AppleSystemUIFontMonospaced'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-TW"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;曼谷5天自由行助手&lt;/title&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- React &amp; ReactDOM --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Babel for JSX --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Google Fonts --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Noto Sans TC', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f3f4f6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-tap-highlight-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Hide scrollbar for clean UI */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.hide-scrollbar::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.hide-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-ms-overflow-style: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scrollbar-width: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { useState, useEffect } = React;</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// SVG Wrapper Helper</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const IconWrapper = ({ children, className }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>xmlns="http://www.w3.org/2000/svg"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>viewBox="0 0 24 24"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>fill="none"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>stroke="currentColor"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>strokeWidth="2"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>strokeLinecap="round"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>strokeLinejoin="round"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>className={className}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{children}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Native React SVG Icons to prevent DOM conflict errors</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const Icons = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>MapPin: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-4 h-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /&gt;&lt;circle cx="12" cy="10" r="3" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Clock: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-4 h-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;circle cx="12" cy="12" r="10" /&gt;&lt;polyline points="12 6 12 12 16 14" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Check: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-5 h-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /&gt;&lt;polyline points="22 4 12 14.01 9 11.01" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Square: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-5 h-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;rect x="3" y="3" width="18" height="18" rx="2" ry="2" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Plane: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-6 h-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="M2 22h20" /&gt;&lt;path d="M20.45 11.52 17.06 1.9a1.5 1.5 0 0 0-2.12-.66l-3.32 1.39a2 2 0 0 0-1.07 1.25l-.94 4.09-3.9 1.13-2.6-1.55a.8.8 0 0 0-1.16.89l.86 3.65-2.06.6a.6.6 0 0 0-.41.74l.97 3.53a.6.6 0 0 0 .74.41l15.5-4.24a2 2 0 0 0 1.22-1.87Z" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>List: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-6 h-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;rect x="3" y="5" width="6" height="6" rx="1" /&gt;&lt;path d="m3 17 2 2 4-4" /&gt;&lt;path d="M13 6h8" /&gt;&lt;path d="M13 12h8" /&gt;&lt;path d="M13 18h8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Info: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-6 h-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;circle cx="12" cy="12" r="10" /&gt;&lt;path d="M12 16v-4" /&gt;&lt;path d="M12 8h.01" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Coffee: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-4 h-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="M17 8h1a4 4 0 1 1 0 8h-1" /&gt;&lt;path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" /&gt;&lt;line x1="6" y1="1" x2="6" y2="4" /&gt;&lt;line x1="10" y1="1" x2="10" y2="4" /&gt;&lt;line x1="14" y1="1" x2="14" y2="4" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ShoppingBag: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-4 h-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /&gt;&lt;path d="M3 6h18" /&gt;&lt;path d="M16 10a4 4 0 0 1-8 0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Utensils: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-4 h-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /&gt;&lt;path d="M7 2v20" /&gt;&lt;path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Moon: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-4 h-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Sun: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-4 h-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;circle cx="12" cy="12" r="4" /&gt;&lt;path d="M12 2v2" /&gt;&lt;path d="M12 20v2" /&gt;&lt;path d="m4.93 4.93 1.41 1.41" /&gt;&lt;path d="m17.66 17.66 1.41 1.41" /&gt;&lt;path d="M2 12h2" /&gt;&lt;path d="M20 12h2" /&gt;&lt;path d="m6.34 17.66-1.41 1.41" /&gt;&lt;path d="m19.07 4.93-1.41 1.41" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ChevronDown: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-5 h-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="m6 9 6 6 6-6" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ChevronUp: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-5 h-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="m18 15-6-6-6 6" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ExternalLink: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-3 h-3 ml-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /&gt;&lt;polyline points="15 3 21 3 21 9" /&gt;&lt;line x1="10" y1="14" x2="21" y2="3" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Phone: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-4 h-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>MessageCircle: () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconWrapper className="w-4 h-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/IconWrapper&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 行程數據</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const tripData = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>day: 1,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "抵達曼谷與夜市巡禮",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>date: "Day 1",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>activities: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "14:00", title: "抵達 BKK/DMK 機場", desc: "領行李、辦理網卡、叫 Grab", icon: "Plane", type: "transport" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "16:00", title: "飯店 Check-in", desc: "建議住 Asok 或 Phrom Phong 區域", icon: "Moon", type: "stay" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "18:00", title: "Jodd Fairs 夜市", desc: "必吃：火山排骨、水果西施", location: "Jodd Fairs Rama 9", icon: "Utensils", type: "food" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "21:00", title: "按摩放鬆", desc: "找飯店附近的連鎖按摩店 (Let's Relax 等)", icon: "Moon", type: "relax" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>day: 2,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "河岸文化與古蹟巡禮",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>date: "Day 2",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>activities: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "09:00", title: "大皇宮 &amp; 玉佛寺", desc: "服裝需端莊 (不可露肩露腿)", location: "The Grand Palace", icon: "Sun", type: "culture" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "11:30", title: "臥佛寺 Wat Pho", desc: "參觀巨大臥佛", location: "Wat Pho", icon: "Sun", type: "culture" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "13:00", title: "午餐：河岸餐廳", desc: "Supanniga Eating Room 或附近小吃", icon: "Utensils", type: "food" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "15:00", title: "鄭王廟 (黎明寺)", desc: "搭船過河，適合拍泰服寫真", location: "Wat Arun", icon: "Sun", type: "culture" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "17:30", title: "ICONSIAM 暹羅天地", desc: "室內水上市場、看水舞秀", location: "ICONSIAM", icon: "ShoppingBag", type: "shop" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>day: 3,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "市中心購物與高空酒吧",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>date: "Day 3",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>activities: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "10:30", title: "Central World", desc: "拜四面佛、逛街", location: "Central World", icon: "ShoppingBag", type: "shop" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "13:00", title: "水門市場 / 白金時尚", desc: "便宜衣服批發天堂", location: "Platinum Fashion Mall", icon: "ShoppingBag", type: "shop" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "16:00", title: "Big C 採購伴手禮", desc: "買 Pocky, 小老闆海苔, 泰式手標茶", location: "Big C Supercenter Rajdamri", icon: "ShoppingBag", type: "shop" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "19:00", title: "晚餐：Savoey 海鮮", desc: "咖哩螃蟹必點", icon: "Utensils", type: "food" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "21:00", title: "高空酒吧 Sky Bar", desc: "Red Sky Bar 或 Tichuca (水母酒吧)", location: "Tichuca Rooftop Bar", icon: "Coffee", type: "relax" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>day: 4,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "特色市場與創意園區",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>date: "Day 4",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>activities: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "08:00", title: "美功鐵道市場 (包車/一日遊)", desc: "看火車經過菜市場奇景", location: "Maeklong Railway Market", icon: "Sun", type: "culture" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "10:30", title: "丹嫩莎朵水上市場", desc: "搭手搖船體驗水上交易", location: "Damnoen Saduak Floating Market", icon: "Sun", type: "culture" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "16:00", title: "朱拉隆功大學周邊", desc: "年輕人聚集地，美食甜點多", location: "Samyan Mitrtown", icon: "Utensils", type: "food" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "19:00", title: "唐人街 (Yaowarat)", desc: "夜晚大排檔，T&amp;K海鮮", location: "Yaowarat Road", icon: "Utensils", type: "food" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>day: 5,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "最後衝刺與返家",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>date: "Day 5",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>activities: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "10:00", title: "Terminal 21 Asok", desc: "逛逛環遊世界主題廁所/美食街", location: "Terminal 21 Asok", icon: "ShoppingBag", type: "shop" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "13:00", title: "最後按摩", desc: "把握時間再按一次腳底按摩", icon: "Moon", type: "relax" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "15:00", title: "前往機場", desc: "建議起飛前 3 小時抵達", icon: "Plane", type: "transport" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ time: "18:00", title: "逛免稅店/退稅", desc: "記得去 VAT Refund 櫃台蓋章", icon: "ShoppingBag", type: "shop" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 檢查清單數據</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const initialChecklist = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 1, text: "護照 (有效期6個月以上)", checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 2, text: "泰國簽證 (免簽/落地簽確認)", checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 3, text: "機票證明/飯店訂單 (電子檔)", checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 4, text: "泰銖現金 (建議換小額)", checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 5, text: "網卡 / Sim 卡", checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 6, text: "旅遊保險", checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 7, text: "輕便衣物 (薄外套防冷氣)", checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 8, text: "個人藥品 / 腸胃藥", checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 9, text: "防曬乳 / 墨鏡 / 帽子", checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 10, text: "舒適好走的鞋子", checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 11, text: "行動電源 &amp; 充電線", checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 12, text: "牙刷牙膏 (部分飯店不提供)", checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const App = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [activeTab, setActiveTab] = useState('itinerary');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [expandedDay, setExpandedDay] = useState(1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [checklist, setChecklist] = useState(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const saved = localStorage.getItem('bkk_checklist');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return saved ? JSON.parse(saved) : initialChecklist;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Removed lucide.createIcons() effect as we now use native React SVG components</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>localStorage.setItem('bkk_checklist', JSON.stringify(checklist));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, [checklist]);</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const toggleCheck = (id) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setChecklist(checklist.map(item =&gt;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>item.id === id ? { ...item, checked: !item.checked } : item</p>
+<p class="p1"><span class="Apple-converted-space">                </span>));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const resetChecklist = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if(confirm("確定要重置清單嗎？")) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setChecklist(initialChecklist);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const openMap = (location) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!location) return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const query = encodeURIComponent(location);</p>
+<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span>window.open(</span>https://www.google.com/maps/search/?api=1&amp;query=${query}<span class="s1">, '_blank');</span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const getIconComponent = (iconName) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const Icon = Icons[iconName] || Icons.MapPin;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return &lt;Icon /&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="flex flex-col h-screen max-w-md mx-auto bg-gray-50 shadow-2xl overflow-hidden relative"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* Header */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;header className="bg-gradient-to-r from-teal-500 to-emerald-600 text-white p-4 shadow-md z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h1 className="text-xl font-bold tracking-wide"&gt;曼谷 5 天 4 夜&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p className="text-xs text-teal-100 opacity-90"&gt;Sawadee ka! 享受您的旅程&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="text-xs bg-white/20 px-2 py-1 rounded backdrop-blur-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>匯率參考&lt;br/&gt;1 TWD ≈ 1.08 THB</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/header&gt;</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* Content Area */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;main className="flex-1 overflow-y-auto hide-scrollbar pb-24"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{/* Itinerary Tab */}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{activeTab === 'itinerary' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="p-4 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{tripData.map((day) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div key={day.day} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div<span class="Apple-converted-space"> </span></p>
+<p class="p4"><span class="s1"><span class="Apple-converted-space">                                            </span>className={</span>p-4 flex justify-between items-center cursor-pointer ${expandedDay === day.day ? 'bg-teal-50 border-b border-teal-100' : ''}<span class="s1">}</span></p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>onClick={() =&gt; setExpandedDay(expandedDay === day.day ? null : day.day)}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="flex items-center space-x-3"&gt;</p>
+<p class="p4"><span class="s1"><span class="Apple-converted-space">                                                </span>&lt;div className={</span>w-10 h-10 rounded-full flex items-center justify-center font-bold ${expandedDay === day.day ? 'bg-teal-500 text-white' : 'bg-gray-200 text-gray-500'}<span class="s1">}&gt;</span></p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>D{day.day}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;h3 className="font-bold text-gray-800"&gt;{day.title}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;p className="text-xs text-gray-500"&gt;{day.activities.length} 個行程&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>{expandedDay === day.day ? &lt;Icons.ChevronUp/&gt; : &lt;Icons.ChevronDown/&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>{expandedDay === day.day &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="p-4 bg-white space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>{day.activities.map((act, idx) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;div key={idx} className="relative pl-6 border-l-2 border-gray-100 last:border-0 pb-4 last:pb-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-2 border-teal-400"&gt;&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;div className="flex justify-between items-start mb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;span className="text-sm font-semibold text-teal-600 flex items-center gap-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                                </span>&lt;Icons.Clock /&gt; {act.time}</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;div className="text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                                </span>{getIconComponent(act.icon)}</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;h4 className="font-bold text-gray-800 text-lg leading-tight mb-1"&gt;{act.title}&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>&lt;p className="text-sm text-gray-500 mb-2"&gt;{act.desc}&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>{act.location &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                                                </span>onClick={() =&gt; openMap(act.location)}</p>
+<p class="p1"><span class="Apple-converted-space">                                                                </span>className="text-xs flex items-center text-blue-500 hover:text-blue-700 bg-blue-50 px-2 py-1 rounded-md w-fit transition-colors"</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                                </span>&lt;Icons.MapPin /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                                </span>&lt;span className="ml-1"&gt;打開地圖&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                                </span>&lt;Icons.ExternalLink /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                        </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="text-center text-xs text-gray-400 py-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>-- 行程僅供參考，請依實際狀況調整 --</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>)}</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{/* Checklist Tab */}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{activeTab === 'checklist' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-white rounded-xl shadow-sm p-4 border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="flex justify-between items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h2 className="font-bold text-lg text-gray-800"&gt;行前準備清單&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;button onClick={resetChecklist} className="text-xs text-red-400 border border-red-200 px-2 py-1 rounded hover:bg-red-50"&gt;重置&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>{checklist.map(item =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>key={item.id}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>onClick={() =&gt; toggleCheck(item.id)}</p>
+<p class="p4"><span class="s1"><span class="Apple-converted-space">                                                </span>className={</span>flex items-center space-x-3 p-3 rounded-lg cursor-pointer transition-colors ${item.checked ? 'bg-green-50' : 'bg-gray-50 hover:bg-gray-100'}<span class="s1">}</span></p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;div className={<span class="s2">${item.checked ? 'text-green-500' : 'text-gray-300'}</span>}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>{item.checked ? &lt;Icons.Check /&gt; : &lt;Icons.Square /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/div&gt;</p>
+<p class="p4"><span class="s1"><span class="Apple-converted-space">                                                </span>&lt;span className={</span>${item.checked ? 'text-gray-400 line-through' : 'text-gray-700 font-medium'}<span class="s1">}&gt;</span></p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>{item.text}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="mt-6 p-4 bg-orange-50 rounded-lg border border-orange-100 text-sm text-orange-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;strong&gt;💡 小貼士：&lt;/strong&gt;&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>泰國電壓是 220V，插座通常與台灣 2 孔通用，不需轉接頭，但要注意電器電壓是否支援 (如吹風機)。</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>)}</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{/* Info Tab */}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{activeTab === 'info' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="p-4 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{/* Emergency Card */}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-red-50 rounded-xl p-4 border border-red-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 className="font-bold text-red-800 mb-2 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;Icons.Phone /&gt; 緊急聯絡</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="grid grid-cols-2 gap-2 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="bg-white p-2 rounded shadow-sm text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="text-gray-500 text-xs"&gt;觀光警察&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="font-bold text-red-600 text-lg"&gt;1155&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="text-xs text-gray-400"&gt;有中文服務&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="bg-white p-2 rounded shadow-sm text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="text-gray-500 text-xs"&gt;救護車&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="font-bold text-red-600 text-lg"&gt;1669&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{/* Language Card */}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 className="font-bold text-gray-800 mb-3 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;Icons.MessageCircle /&gt; 實用泰語</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="space-y-2 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="flex justify-between border-b pb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span&gt;你好&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="text-teal-600 font-medium"&gt;Sawadee krub/ka&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="flex justify-between border-b pb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span&gt;謝謝&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="text-teal-600 font-medium"&gt;Khop khun krub/ka&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="flex justify-between border-b pb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span&gt;多少錢？&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="text-teal-600 font-medium"&gt;Tao rai?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="flex justify-between border-b pb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span&gt;不要辣&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="text-teal-600 font-medium"&gt;Mai pet&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span&gt;廁所在哪？&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="text-teal-600 font-medium"&gt;Hong nam yu nai?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{/* Tips Card */}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-blue-50 rounded-xl p-4 border border-blue-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 className="font-bold text-blue-800 mb-2"&gt;交通小撇步&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;ul className="list-disc list-inside text-sm text-blue-900 space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;li&gt;一定要下載 &lt;strong&gt;Grab&lt;/strong&gt; 或 &lt;strong&gt;Bolt&lt;/strong&gt; 叫車，避免被計程車喊價。&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;li&gt;上下班時間 (08-09, 17-19) 塞車嚴重，盡量搭 BTS/MRT。&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;li&gt;嘟嘟車 (TukTuk) 體驗即可，通常比較貴且熱。&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>)}</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/main&gt;</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* Bottom Navigation */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;nav className="bg-white border-t border-gray-200 px-6 py-2 pb-5 absolute bottom-0 w-full shadow-[0_-5px_10px_rgba(0,0,0,0.02)] z-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>onClick={() =&gt; setActiveTab('itinerary')}</p>
+<p class="p4"><span class="s1"><span class="Apple-converted-space">                                </span>className={</span>flex flex-col items-center space-y-1 w-16 transition-colors ${activeTab === 'itinerary' ? 'text-teal-600' : 'text-gray-400'}<span class="s1">}</span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icons.Plane /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span className="text-[10px] font-medium"&gt;行程&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>onClick={() =&gt; setActiveTab('checklist')}</p>
+<p class="p4"><span class="s1"><span class="Apple-converted-space">                                </span>className={</span>flex flex-col items-center space-y-1 w-16 transition-colors ${activeTab === 'checklist' ? 'text-teal-600' : 'text-gray-400'}<span class="s1">}</span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icons.List /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span className="text-[10px] font-medium"&gt;清單&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>onClick={() =&gt; setActiveTab('info')}</p>
+<p class="p4"><span class="s1"><span class="Apple-converted-space">                                </span>className={</span>flex flex-col items-center space-y-1 w-16 transition-colors ${activeTab === 'info' ? 'text-teal-600' : 'text-gray-400'}<span class="s1">}</span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icons.Info /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span className="text-[10px] font-medium"&gt;資訊&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p3"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const root = ReactDOM.createRoot(document.getElementById('root'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>root.render(&lt;App /&gt;);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
